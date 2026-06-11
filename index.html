@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Legacy - Modular Monolith</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Task Manager Legacy</h1>
+        
+        <div id="loginPanel" class="panel">
+            <h2>Login</h2>
+            <div class="form-group">
+                <label>Usuario:</label>
+                <input type="text" id="username" value="admin">
+            </div>
+            <div class="form-group">
+                <label>Contraseña:</label>
+                <input type="password" id="password" value="admin">
+            </div>
+            <button id="loginBtn">Entrar</button>
+        </div>
+
+        <div id="mainPanel" class="panel" style="display:none;">
+            <div class="header">
+                <span>Usuario: <strong id="currentUser"></strong></span>
+                <button id="logoutBtn">Salir</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-button active" data-tab="tasks">Tareas</button>
+                <button class="tab-button" data-tab="projects">Proyectos</button>
+                <button class="tab-button" data-tab="comments">Comentarios</button>
+                <button class="tab-button" data-tab="history">Historial</button>
+                <button class="tab-button" data-tab="notifications">Notificaciones</button>
+                <button class="tab-button" data-tab="search">Búsqueda</button>
+                <button class="tab-button" data-tab="reports">Reportes</button>
+            </div>
+
+            <div id="tasksTab" class="tab-content active">
+                <h2>Gestión de Tareas</h2>
+                
+                <div class="form-section">
+                    <h3>Nueva/Editar Tarea</h3>
+                    <div class="form-group">
+                        <label>Título:</label>
+                        <input type="text" id="taskTitle">
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción:</label>
+                        <textarea id="taskDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado:</label>
+                        <select id="taskStatus">
+                            <option>Pendiente</option>
+                            <option>En Progreso</option>
+                            <option>Completada</option>
+                            <option>Bloqueada</option>
+                            <option>Cancelada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Prioridad:</label>
+                        <select id="taskPriority">
+                            <option>Baja</option>
+                            <option>Media</option>
+                            <option>Alta</option>
+                            <option>Crítica</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Proyecto:</label>
+                        <select id="taskProject"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Asignado a:</label>
+                        <select id="taskAssigned"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Vencimiento:</label>
+                        <input type="text" id="taskDueDate" placeholder="YYYY-MM-DD">
+                    </div>
+                    <div class="form-group">
+                        <label>Horas Estimadas:</label>
+                        <input type="number" id="taskHours" step="0.5">
+                    </div>
+                    <div class="button-group">
+                        <button id="addTaskBtn">Agregar</button>
+                        <button id="updateTaskBtn">Actualizar</button>
+                        <button id="deleteTaskBtn">Eliminar</button>
+                        <button id="clearTaskBtn">Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="table-section">
+                    <h3>Lista de Tareas</h3>
+                    <table id="tasksTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Título</th>
+                                <th>Estado</th>
+                                <th>Prioridad</th>
+                                <th>Proyecto</th>
+                                <th>Asignado</th>
+                                <th>Vencimiento</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasksTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="stats">
+                    <strong>Estadísticas:</strong>
+                    <span id="statsText"></span>
+                </div>
+            </div>
+
+            <div id="projectsTab" class="tab-content">
+                <h2>Gestión de Proyectos</h2>
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>Nombre:</label>
+                        <input type="text" id="projectName">
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción:</label>
+                        <textarea id="projectDescription" rows="3"></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button id="addProjectBtn">Agregar</button>
+                        <button id="updateProjectBtn">Actualizar</button>
+                        <button id="deleteProjectBtn">Eliminar</button>
+                    </div>
+                </div>
+                <div class="table-section">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="commentsTab" class="tab-content">
+                <h2>Comentarios de Tareas</h2>
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>ID Tarea:</label>
+                        <input type="number" id="commentTaskId">
+                    </div>
+                    <div class="form-group">
+                        <label>Comentario:</label>
+                        <textarea id="commentText" rows="3"></textarea>
+                    </div>
+                    <button id="addCommentBtn">Agregar Comentario</button>
+                    <button id="loadCommentsBtn">Cargar Comentarios</button>
+                </div>
+                <div class="text-area-section">
+                    <h3>Comentarios</h3>
+                    <textarea id="commentsArea" rows="15" readonly></textarea>
+                </div>
+            </div>
+
+            <div id="historyTab" class="tab-content">
+                <h2>Historial de Cambios</h2>
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>ID Tarea:</label>
+                        <input type="number" id="historyTaskId">
+                    </div>
+                    <button id="loadHistoryBtn">Cargar Historial</button>
+                    <button id="loadAllHistoryBtn">Cargar Todo el Historial</button>
+                </div>
+                <div class="text-area-section">
+                    <textarea id="historyArea" rows="20" readonly></textarea>
+                </div>
+            </div>
+
+            <div id="notificationsTab" class="tab-content">
+                <h2>Notificaciones</h2>
+                <div class="form-section">
+                    <button id="loadNotificationsBtn">Cargar Notificaciones</button>
+                    <button id="markNotificationsReadBtn">Marcar como Leídas</button>
+                </div>
+                <div class="text-area-section">
+                    <textarea id="notificationsArea" rows="20" readonly></textarea>
+                </div>
+            </div>
+
+            <div id="searchTab" class="tab-content">
+                <h2>Búsqueda Avanzada</h2>
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>Texto:</label>
+                        <input type="text" id="searchText">
+                    </div>
+                    <div class="form-group">
+                        <label>Estado:</label>
+                        <select id="searchStatus">
+                            <option value="">Todos</option>
+                            <option>Pendiente</option>
+                            <option>En Progreso</option>
+                            <option>Completada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Prioridad:</label>
+                        <select id="searchPriority">
+                            <option value="">Todas</option>
+                            <option>Baja</option>
+                            <option>Media</option>
+                            <option>Alta</option>
+                            <option>Crítica</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Proyecto:</label>
+                        <select id="searchProject">
+                            <option value="0">Todos</option>
+                        </select>
+                    </div>
+                    <button id="searchBtn">Buscar</button>
+                </div>
+                <div class="table-section">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Título</th>
+                                <th>Estado</th>
+                                <th>Prioridad</th>
+                                <th>Proyecto</th>
+                            </tr>
+                        </thead>
+                        <tbody id="searchTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="reportsTab" class="tab-content">
+                <h2>Generación de Reportes</h2>
+                <div class="form-section">
+                    <button id="reportTasksBtn">Reporte de Tareas</button>
+                    <button id="reportProjectsBtn">Reporte de Proyectos</button>
+                    <button id="reportUsersBtn">Reporte de Usuarios</button>
+                    <button id="exportCsvBtn">Exportar a CSV</button>
+                </div>
+                <div class="text-area-section">
+                    <textarea id="reportsArea" rows="20" readonly></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
